@@ -1,6 +1,10 @@
 # Large non-LFS models & temporary downloads
 *.keras
 models/*.keras
+*.pth
+models/*.pth
+*.joblib
+models/*.joblib
 *.part
 models/*.part
 
