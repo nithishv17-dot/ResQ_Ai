@@ -1,0 +1,9 @@
+,ants,bed_bugs,chiggers,fleas,mosquitos,no_bites,spiders,ticks
+ants,81,0,3,0,0,0,0,0
+bed_bugs,3,90,12,3,0,0,0,0
+chiggers,0,15,81,3,0,0,3,0
+fleas,0,0,0,57,3,0,0,3
+mosquitos,3,0,0,0,62,0,0,0
+no_bites,0,0,3,0,0,90,0,0
+spiders,3,3,6,0,3,0,69,0
+ticks,0,0,0,0,0,0,16,82

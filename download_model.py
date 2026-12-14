@@ -3,13 +3,14 @@ import sys
 import requests
 from tqdm import tqdm
 from dotenv import load_dotenv
+from config_utils import get_secret
 
 # Load local environment variables from .env if present
 load_dotenv()
 
 DEFAULT_MODEL_FILENAME = "bug_bite_8class_stacked_model.keras"
 DEFAULT_MODEL_PATH = os.path.join("models", DEFAULT_MODEL_FILENAME)
-DEFAULT_MODEL_URL = "https://github.com/nithishv17-dot/ResQ_Ai/releases/download/v1.0.0/bug_bite_8class_stacked_model.keras"
+DEFAULT_MODEL_URL = ""
 
 
 def ensure_model(model_path: str = None, model_url: str = None) -> str:
@@ -18,8 +19,8 @@ def ensure_model(model_path: str = None, model_url: str = None) -> str:
     If missing or corrupt/incomplete, stream-downloads the 1.7 GB model from GitHub Releases
     with a tqdm progress bar directly into a .part file, renaming upon completion.
     """
-    model_path = model_path or os.getenv("MODEL_PATH", DEFAULT_MODEL_PATH)
-    model_url = model_url or os.getenv("MODEL_URL", DEFAULT_MODEL_URL)
+    model_path = model_path or get_secret("MODEL_PATH", DEFAULT_MODEL_PATH)
+    model_url = model_url or get_secret("MODEL_URL", DEFAULT_MODEL_URL)
 
     # 1. Check if model already exists and is >100 MB
     min_size_bytes = 100 * 1024 * 1024  # 100 MB threshold

@@ -1,9 +1,21 @@
+# Large non-LFS models & temporary downloads
 *.keras
 models/*.keras
 *.part
 models/*.part
+
+# Python / Virtual Environments
 venv/
 .venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & Environment
 .env
+.streamlit/secrets.toml
+
+# Runtime generated audio & local databases
 *.db
+*.wav
+temp_audio/

@@ -4,12 +4,13 @@ import certifi
 import numpy as np
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, OperationFailure
+from config_utils import get_secret
 
 # ---------------------------------------------------------
 # MongoDB Atlas Cloud Connection Configuration
 # ---------------------------------------------------------
-MONGO_URI = "mongodb+srv://nithishkumarv1704_db_user:nithish123@cluster0.wg7h2xx.mongodb.net/insect_bite_db?authSource=admin&retryWrites=true&w=majority&appName=Cluster0"
-DB_NAME = "insect_bite_db"
+MONGO_URI = get_secret("MONGO_URI", "")
+DB_NAME = get_secret("MONGO_DB_NAME", "insect_bite_db") or "insect_bite_db"
 COLLECTION_NAME = "diagnosis_logs"
 
 
@@ -19,10 +20,17 @@ class BiteDBManager:
     longitudinal progression tracking, and patient query history.
     """
 
-    def __init__(self, uri: str = MONGO_URI, db_name: str = DB_NAME):
+    def __init__(self, uri: str = None, db_name: str = DB_NAME):
+        resolved_uri = (uri if uri is not None else get_secret("MONGO_URI", "")) or ""
+        if not resolved_uri:
+            self.client = None
+            self.db = None
+            self.collection = None
+            self.is_connected = False
+            return
         try:
             self.client = MongoClient(
-                uri,
+                resolved_uri,
                 tlsCAFile=certifi.where(),
                 tlsAllowInvalidCertificates=True,
                 serverSelectionTimeoutMS=10000,
